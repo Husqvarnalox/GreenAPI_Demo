@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GREEN-API Sandbox</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="layout">
+    <section class="controls">
+      <label class="visually-hidden" for="idInstance">idInstance</label>
+      <input type="text" id="idInstance" placeholder="idInstance">
+
+      <label class="visually-hidden" for="apiTokenInstance">ApiTokenInstance</label>
+      <input type="password" id="apiTokenInstance" placeholder="ApiTokenInstance" autocomplete="off">
+
+      <button type="button" id="btnSettings">getSettings</button>
+      <button type="button" id="btnState">getStateInstance</button>
+
+      <label class="visually-hidden" for="chatId">chatId или телефон</label>
+      <input type="text" id="chatId" placeholder="77771234567 или 77771234567@c.us">
+
+      <label class="visually-hidden" for="messageText">Текст сообщения</label>
+      <input type="text" id="messageText" placeholder="Hello World!">
+
+      <button type="button" id="btnSendMessage">sendMessage</button>
+
+      <div class="row">
+        <label class="visually-hidden" for="fileChatId">chatId или телефон для файла</label>
+        <input type="text" id="fileChatId" placeholder="77771234567">
+        <label class="visually-hidden" for="fileUrl">URL файла</label>
+        <input type="text" id="fileUrl" placeholder="https://my.site.com/my/horse.png">
+      </div>
+
+      <button type="button" id="btnSendFile">sendFileByUrl</button>
+
+      <div class="status-text" id="statusText"></div>
+    </section>
+
+    <section class="response-box">
+      <div class="response-header">
+        <span>Ответ</span>
+        <div class="response-actions">
+          <button type="button" class="ghost" id="copyResponse">Copy</button>
+          <button type="button" class="ghost" id="clearResponse">Clear</button>
+        </div>
+      </div>
+      <textarea id="responseBox" readonly spellcheck="false" aria-label="Ответ API" placeholder="{&#10;  &quot;idMessage&quot;: &quot;...&quot;&#10;}"></textarea>
+    </section>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
